@@ -19,8 +19,7 @@ export const Route = createFileRoute("/recomendar")({
   component: Recomendar,
 });
 
-type Rec = { id: string; title: string; price: number; image: string; motivo: string };
-const brl = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+type Rec = { id: string; title: string; image: string; motivo: string };
 
 function Recomendar() {
   const [tipoFesta, setTipo] = useState("");
@@ -97,7 +96,7 @@ function Recomendar() {
                   <img src={r.image} alt={r.title} loading="lazy" className="aspect-square w-full object-cover" />
                   <div className="p-4">
                     <h2 className="font-semibold text-foreground">{r.title}</h2>
-                    <p className="text-sm font-bold text-primary">a partir de {brl(r.price)}</p>
+                    <p className="text-sm font-bold text-primary">Consulte a Jacque!</p>
                     <p className="mt-2 text-sm text-muted-foreground">{r.motivo}</p>
                     <a href={zap(r.title)} target="_blank" rel="noreferrer"
                       className="mt-3 inline-block rounded-full bg-secondary px-4 py-2 text-sm font-semibold text-secondary-foreground">
@@ -107,7 +106,7 @@ function Recomendar() {
                 </article>
               ))}
             </div>
-            <p className="mt-4 text-xs text-muted-foreground">Valores a partir de. Balões não inclusos. Disponibilidade confirmada pelo WhatsApp.</p>
+            <p className="mt-4 text-xs text-muted-foreground">Valores sob consulta com a Jacque. Balões não inclusos. Disponibilidade confirmada pelo WhatsApp.</p>
           </section>
         )}
       </div>

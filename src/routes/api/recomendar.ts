@@ -109,7 +109,7 @@ Recomende de 3 a 6 temas do catálogo mais adequados (use apenas ids existentes)
           const recs = out.recomendacoes
             .map((r) => {
               const p = products.find((x) => x.id === r.id);
-              return p ? { id: p.id, title: p.title, price: p.price, image: p.image, motivo: r.motivo } : null;
+              return p ? { id: p.id, title: p.title, image: p.image, motivo: r.motivo } : null;
             })
             .filter(Boolean)
             .slice(0, 6);

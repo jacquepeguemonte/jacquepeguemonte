@@ -21,16 +21,15 @@ export default defineTool({
       id: theme.id,
       nome: theme.title,
       descricao: theme.description,
-      precoInicial: theme.price,
-      moeda: "BRL",
+      valor: "Consulte a Jacque!",
       fotos: [theme.image, ...fotosExtras],
       itens,
       cidade: "Goianésia - GO",
-      aviso: "Valor a partir de. Balões não inclusos. Consulte a disponibilidade para a data do evento.",
+      aviso: "Valores sob consulta com a Jacque. Balões não inclusos. Consulte a disponibilidade para a data do evento.",
     };
 
     return {
-      content: [{ type: "text", text: `${tema.nome}: a partir de R$ ${tema.precoInicial.toFixed(2).replace(".", ",")}. Balões não inclusos.` }],
+      content: [{ type: "text", text: `${tema.nome}: Consulte a Jacque! para saber os valores. Balões não inclusos.` }],
       structuredContent: { tema },
     };
   },

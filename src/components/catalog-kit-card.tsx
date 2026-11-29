@@ -15,7 +15,7 @@ export function CatalogKitCard({ product, quantity, onQuantity, onDetails, onAva
     </div>
     <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
       <h3 className="line-clamp-2 min-h-10 text-sm font-semibold text-foreground">{product.title}</h3>
-      <p className="text-xs text-muted-foreground">a partir de <strong className="block text-lg text-primary">{product.price.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</strong></p>
+      <p className="text-xs text-muted-foreground">Valor do kit <strong className="block text-lg text-primary">Consulte a Jacque!</strong></p>
       <p className="flex items-center gap-1 text-xs text-muted-foreground"><MapPin className="h-3 w-3 shrink-0" />Goianésia - GO</p>
       <p className="text-[11px] text-muted-foreground">Balões não incluso</p>
       <div className="mt-auto grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 pt-2">

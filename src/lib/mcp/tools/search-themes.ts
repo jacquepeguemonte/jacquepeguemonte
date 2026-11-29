@@ -9,8 +9,7 @@ const toThemeJson = (theme: (typeof products)[number]) => ({
   id: theme.id,
   nome: theme.title,
   descricao: theme.description,
-  precoInicial: theme.price,
-  moeda: "BRL",
+  valor: "Consulte a Jacque!",
   foto: theme.image,
   fotos: "photos" in theme && Array.isArray(theme.photos) ? theme.photos : [],
 });
@@ -34,8 +33,8 @@ export default defineTool({
       .map(toThemeJson);
 
     return {
-      content: [{ type: "text", text: temas.length ? `${temas.length} tema(s) encontrado(s). Os valores são a partir do preço informado e não incluem balões.` : "Nenhum tema encontrado com esses critérios." }],
-      structuredContent: { temas, total: temas.length, aviso: "Valores a partir de. Balões não inclusos." },
+      content: [{ type: "text", text: temas.length ? `${temas.length} tema(s) encontrado(s). Valores: Consulte a Jacque! Balões não inclusos.` : "Nenhum tema encontrado com esses critérios." }],
+      structuredContent: { temas, total: temas.length, aviso: "Valores sob consulta com a Jacque. Balões não inclusos." },
     };
   },
 });

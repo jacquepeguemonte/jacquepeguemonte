@@ -78,7 +78,7 @@ const NAV = [
 
 const HOW_IT_WORKS = [
   { step: "1", title: "Escolha o tema", text: "Navegue pelas categorias e selecione os kits que combinam com a sua festa." },
-  { step: "2", title: "Simule o orçamento", text: "Monte a lista, veja o valor estimado e envie tudo direto no WhatsApp." },
+  { step: "2", title: "Simule o orçamento", text: "Monte a lista de kits e envie para a Jacque consultar os valores no WhatsApp." },
   { step: "3", title: "Reserve a data", text: "Confirmamos a disponibilidade e reservamos o kit para o seu evento." },
   { step: "4", title: "Retire ou receba", text: "Retiradas agendadas ou contrate a Entrega Segura." },
 ];
@@ -86,8 +86,7 @@ const HOW_IT_WORKS = [
 function Index() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<string>("todos");
-  const [maxPrice, setMaxPrice] = useState<number>(0);
-  const [sort, setSort] = useState<"recentes" | "menor" | "maior" | "az">("recentes");
+  const [sort, setSort] = useState<"recentes" | "az">("recentes");
   const [selected, setSelected] = useState<Record<string, number>>({});
   const [catalog, setCatalog] = useState<Product[]>([]);
   const [catalogReady, setCatalogReady] = useState(false);
@@ -121,32 +120,23 @@ function Index() {
   }, []);
 
   const counts = useMemo(() => countByCategory(catalog), [catalog]);
-  const priceCeiling = useMemo(
-    () => catalog.reduce((max, p) => Math.max(max, p.price), 0),
-    [catalog],
-  );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     let list = catalog.filter((p) => {
       if (q && !p.title.toLowerCase().includes(q)) return false;
       if (category !== "todos" && !categorizeProduct(p).includes(category)) return false;
-      if (maxPrice > 0 && p.price > maxPrice) return false;
       return true;
     });
-    if (sort === "menor") list = [...list].sort((a, b) => a.price - b.price);
-    if (sort === "maior") list = [...list].sort((a, b) => b.price - a.price);
     if (sort === "az") list = [...list].sort((a, b) => a.title.localeCompare(b.title, "pt-BR"));
     if (sort === "recentes") list = [...list].reverse();
     return list;
-  }, [catalog, query, category, maxPrice, sort]);
+  }, [catalog, query, category, sort]);
 
   const cart = useMemo(
     () => catalog.map((p) => ({ ...p, qty: selected[p.id] ?? 0 })).filter((p) => p.qty > 0),
     [selected, catalog],
   );
-  const total = cart.reduce((sum, item) => sum + item.qty * item.price, 0);
-
   const brl = (n: number) =>
     n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
@@ -162,7 +152,6 @@ function Index() {
   const clearFilters = () => {
     setQuery("");
     setCategory("todos");
-    setMaxPrice(0);
     setSort("recentes");
   };
 
@@ -173,7 +162,7 @@ function Index() {
 
   const sendBudget = () => {
     const lines = cart.flatMap((i) => [
-      `• ${i.qty}x ${i.title} — a partir de ${brl(i.qty * i.price)}`,
+      `• ${i.qty}x ${i.title}`,
       ...i.items.map((it) => `   - ${it}`),
     ]);
     const msg = [
@@ -181,7 +170,7 @@ function Index() {
       "",
       ...lines,
       "",
-      `Total estimado a partir de: ${brl(total)}`,
+      "Valores: Consulte a Jacque!",
       "Balões não incluso",
     ].join("\n");
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
@@ -447,21 +436,6 @@ function Index() {
                 </select>
               </div>
               <div>
-                <label htmlFor="f-preco" className="block text-xs font-semibold text-foreground">
-                  Faixa de preço {maxPrice > 0 ? `— até ${brl(maxPrice)}` : "— qualquer"}
-                </label>
-                <input
-                  id="f-preco"
-                  type="range"
-                  min={0}
-                  max={priceCeiling || 500}
-                  step={10}
-                  value={maxPrice}
-                  onChange={(e) => setMaxPrice(Number(e.target.value))}
-                  className="mt-3 w-full accent-[var(--primary)]"
-                />
-              </div>
-              <div>
                 <label htmlFor="f-ordem" className="block text-xs font-semibold text-foreground">
                   Ordenar por
                 </label>
@@ -472,8 +446,6 @@ function Index() {
                   className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring/50"
                 >
                   <option value="recentes">Mais recentes</option>
-                  <option value="menor">Menor preço</option>
-                  <option value="maior">Maior preço</option>
                   <option value="az">Nome (A-Z)</option>
                 </select>
               </div>
@@ -482,7 +454,7 @@ function Index() {
             {!catalogReady ? (
               <div role="status" className="py-16 text-center text-muted-foreground">Carregando temas…</div>
             ) : filtered.length > 0 ? (
-              <InfiniteCarousel label="Kits de decoração" key={`${category}-${query}-${maxPrice}-${sort}`}>
+              <InfiniteCarousel label="Kits de decoração" key={`${category}-${query}-${sort}`}>
                 {filtered.map((p) => <CatalogKitCard key={p.id} product={p} quantity={selected[p.id] ?? 0}
                   onQuantity={(delta) => setQty(p.id, delta)} onDetails={() => openDetails(p)} onAvailability={() => openAvailability(p)} />)}
               </InfiniteCarousel>
@@ -518,8 +490,8 @@ function Index() {
               Simulador de orçamento
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              Adicione kits no catálogo e veja o total estimado. Envie direto para o
-              WhatsApp para confirmar disponibilidade.
+              Adicione kits no catálogo e envie a lista para a Jacque consultar
+              valores e disponibilidade.
             </p>
 
             <div className="mt-6 rounded-2xl border border-border bg-card p-6 shadow-sm">
@@ -535,8 +507,8 @@ function Index() {
                         <span className="font-medium text-foreground">
                           {i.qty}× {i.title}
                         </span>
-                        <span className="whitespace-nowrap font-semibold text-foreground">
-                          a partir de {brl(i.qty * i.price)}
+                        <span className="whitespace-nowrap font-semibold text-primary">
+                          Consulte a Jacque!
                         </span>
                       </div>
                       {i.items.length > 0 && (
@@ -557,7 +529,7 @@ function Index() {
               )}
               <div className="mt-4 flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="text-lg font-bold text-foreground">
-                  Total a partir de: <span className="text-primary">{brl(total)}</span>
+                  Valores: <span className="text-primary">Consulte a Jacque!</span>
                   <span className="block text-xs font-normal text-muted-foreground">
                     Balões não incluso
                   </span>
@@ -865,8 +837,8 @@ function Index() {
             )}
             <h3 className="mt-4 text-lg font-bold text-foreground">{details.title}</h3>
             <p className="mt-1 text-base font-bold text-primary">
-              <span className="text-xs font-medium text-muted-foreground">a partir de </span>
-              {brl(details.price)}
+              <span className="text-xs font-medium text-muted-foreground">valor do kit </span>
+              Consulte a Jacque!
             </p>
             <p className="text-xs text-muted-foreground">📍 {CITY} · Balões não incluso</p>
             {details.items.length > 0 && (

@@ -17,27 +17,24 @@ export default defineTool({
     const selected = products.filter((theme) => ids.has(theme.id.toLowerCase()));
     if (!selected.length) throw new ToolError("Nenhum dos temas informados foi encontrado.");
 
-    const totalInicial = selected.reduce((sum, theme) => sum + theme.price, 0);
-    const linhas = selected.map((theme) => `• ${theme.title}: a partir de R$ ${theme.price.toFixed(2).replace(".", ",")}`);
+    const linhas = selected.map((theme) => `• ${theme.title}: Consulte a Jacque!`);
     const mensagemWhatsApp = [
       "Olá! Gostaria de verificar a disponibilidade deste orçamento:",
       nomeCliente?.trim() ? `Nome: ${nomeCliente.trim()}` : null,
       dataEvento?.trim() ? `Data do evento: ${dataEvento.trim()}` : null,
       ...linhas,
-      `Total inicial: R$ ${totalInicial.toFixed(2).replace(".", ",")}`,
+      "Valores: Consulte a Jacque!",
       "Balões não inclusos.",
     ].filter(Boolean).join("\n");
 
-    const itens = selected.map((theme) => ({ id: theme.id, nome: theme.title, precoInicial: theme.price }));
+    const itens = selected.map((theme) => ({ id: theme.id, nome: theme.title, valor: "Consulte a Jacque!" }));
     return {
       content: [{ type: "text", text: `${mensagemWhatsApp}\n\nA disponibilidade precisa ser confirmada com a Jacque Pegue & Monte.` }],
       structuredContent: {
         itens,
-        totalInicial,
-        moeda: "BRL",
         mensagemWhatsApp,
         whatsapp: "5562981695886",
-        aviso: "Estimativa sem reserva. Valores a partir de. Balões não inclusos.",
+        aviso: "Orçamento sem reserva. Valores sob consulta com a Jacque. Balões não inclusos.",
       },
     };
   },
