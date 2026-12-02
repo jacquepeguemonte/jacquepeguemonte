@@ -11,9 +11,14 @@ export const Route = createFileRoute("/api/public/sim-img/$")({
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         const { data, error } = await supabaseAdmin.storage.from("simulador").download(path);
         if (error || !data) return new Response("Not found", { status: 404 });
+        const ext = path.split(".").pop()?.toLowerCase();
+        const type = ({ png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp" } as Record<string, string>)[ext ?? ""];
+        if (!type) return new Response("Not found", { status: 404 });
         return new Response(data, {
           headers: {
-            "Content-Type": data.type || "application/octet-stream",
+            "Content-Type": type,
+            "X-Content-Type-Options": "nosniff",
+            "Content-Security-Policy": "default-src 'none'; sandbox",
             "Cache-Control": "public, max-age=31536000, immutable",
           },
         });

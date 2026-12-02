@@ -62,24 +62,36 @@ export const simDelete = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
+// Identify real image files by their signature bytes; the declared type is never trusted.
+function detectImage(b: Uint8Array): { ext: string; type: string } | null {
+  const at = (i: number, sig: number[]) => sig.every((v, k) => b[i + k] === v);
+  if (at(0, [0x89, 0x50, 0x4e, 0x47])) return { ext: "png", type: "image/png" };
+  if (at(0, [0xff, 0xd8, 0xff])) return { ext: "jpg", type: "image/jpeg" };
+  if (at(0, [0x47, 0x49, 0x46, 0x38])) return { ext: "gif", type: "image/gif" };
+  if (at(0, [0x52, 0x49, 0x46, 0x46]) && at(8, [0x57, 0x45, 0x42, 0x50])) return { ext: "webp", type: "image/webp" };
+  return null;
+}
+
 export const simUpload = createServerFn({ method: "POST" })
   .inputValidator((d) =>
     z
       .object({
         folder: z.enum(["temas", "pecas"]),
         ext: z.string().regex(/^[a-z0-9]{1,5}$/i),
-        contentType: z.string().max(100),
+        contentType: z.string().max(100).optional(),
         base64: z.string().max(28_000_000),
       })
       .parse(d),
   )
   .handler(async ({ data }) => {
-    const db = await admin();
-    const path = `${data.folder}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${data.ext}`;
     const bytes = Uint8Array.from(atob(data.base64), (c) => c.charCodeAt(0));
+    const kind = detectImage(bytes);
+    if (!kind) throw new Error("Envie apenas imagens PNG, JPG, WEBP ou GIF.");
+    const db = await admin();
+    const path = `${data.folder}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${kind.ext}`;
     const { error } = await db.storage
       .from("simulador")
-      .upload(path, bytes, { contentType: data.contentType || undefined });
+      .upload(path, bytes, { contentType: kind.type });
     if (error) throw new Error(error.message);
     return { path, url: `/api/public/sim-img/${path}` };
   });

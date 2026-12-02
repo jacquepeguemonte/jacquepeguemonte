@@ -14,6 +14,25 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_rate_limits: {
+        Row: {
+          created_at: string
+          id: string
+          ip_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          ip_hash: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          ip_hash?: string
+        }
+        Relationships: []
+      }
       sim_pecas: {
         Row: {
           camada_z: number
@@ -24,6 +43,7 @@ export type Database = {
           nome: string
           storage_path: string | null
         }
+        ComputedFields: never
         Insert: {
           camada_z?: number
           categoria?: string
@@ -51,6 +71,7 @@ export type Database = {
           id: string
           nome: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           foto_inspiracao?: string

@@ -8,6 +8,13 @@
       "when": 1791725480705,
       "tag": "0000_simulador_temas_pecas",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796224868981,
+      "tag": "0001_ai_rate_limits",
+      "breakpoints": true
     }
   ]
 }

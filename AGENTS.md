@@ -14,3 +14,5 @@
 - Keep catalog cards and empty states in dedicated presentation components; preserve the catalog's existing filtering, selection, and availability logic.
 - Testimonials show only real Google reviews supplied by the owner; never invent reviews.
 - Admin access uses a server-verified password secret and an encrypted eight-hour HttpOnly session; check that session before image processing or privileged simulator operations so browser flags cannot authorize changes.
+- Public AI recommendations are same-origin only and rate-limited per visitor and per day via the ai_rate_limits table, to protect paid AI credits.
+- Simulator uploads accept only images verified by file signature, and the image route serves only image types with nosniff, so uploads cannot deliver active content.
