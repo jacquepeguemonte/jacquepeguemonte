@@ -17,7 +17,7 @@ const FAQS: Faq[] = [
     msg: "Olá! Quero saber o que vem no kit do tema que escolhi.",
     details: (
       <p>
-        Peças do catálogo: cilindros, arco romano, arco redondo, mesa ripada, mesa fake, arranjo de
+        Temos os kits Básico, Completo, Premium e Adulto. Peças do catálogo: cilindros, arco romano, arco redondo, mesa ripada, mesa fake, arranjo de
         flores, bandejas, balões, numeral de LED, numeral MDF e tapetes.
       </p>
     ),
