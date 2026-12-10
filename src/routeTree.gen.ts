@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as GoogleChar123Char125RouteImport } from './routes/google{$}'
 import { Route as McpRouteImport } from './routes/mcp'
+import { Route as PerguntasFrequentesRouteImport } from './routes/perguntas-frequentes'
 import { Route as RecomendarRouteImport } from './routes/recomendar'
 import { Route as SimuladorRouteImport } from './routes/simulador'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -39,6 +40,11 @@ const GoogleChar123Char125Route = GoogleChar123Char125RouteImport.update({
 const McpRoute = McpRouteImport.update({
   id: '/mcp',
   path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerguntasFrequentesRoute = PerguntasFrequentesRouteImport.update({
+  id: '/perguntas-frequentes',
+  path: '/perguntas-frequentes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RecomendarRoute = RecomendarRouteImport.update({
@@ -83,6 +89,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/google{$}': typeof GoogleChar123Char125Route
   '/mcp': typeof McpRoute
+  '/perguntas-frequentes': typeof PerguntasFrequentesRoute
   '/recomendar': typeof RecomendarRoute
   '/simulador': typeof SimuladorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -96,6 +103,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/google{$}': typeof GoogleChar123Char125Route
   '/mcp': typeof McpRoute
+  '/perguntas-frequentes': typeof PerguntasFrequentesRoute
   '/recomendar': typeof RecomendarRoute
   '/simulador': typeof SimuladorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -110,6 +118,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/google{$}': typeof GoogleChar123Char125Route
   '/mcp': typeof McpRoute
+  '/perguntas-frequentes': typeof PerguntasFrequentesRoute
   '/recomendar': typeof RecomendarRoute
   '/simulador': typeof SimuladorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -125,6 +134,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/google{$}'
     | '/mcp'
+    | '/perguntas-frequentes'
     | '/recomendar'
     | '/simulador'
     | '/sitemap.xml'
@@ -138,6 +148,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/google{$}'
     | '/mcp'
+    | '/perguntas-frequentes'
     | '/recomendar'
     | '/simulador'
     | '/sitemap.xml'
@@ -151,6 +162,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/google{$}'
     | '/mcp'
+    | '/perguntas-frequentes'
     | '/recomendar'
     | '/simulador'
     | '/sitemap.xml'
@@ -165,6 +177,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   GoogleChar123Char125Route: typeof GoogleChar123Char125Route
   McpRoute: typeof McpRoute
+  PerguntasFrequentesRoute: typeof PerguntasFrequentesRoute
   RecomendarRoute: typeof RecomendarRoute
   SimuladorRoute: typeof SimuladorRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -202,6 +215,13 @@ declare module '@tanstack/react-router' {
       path: '/mcp'
       fullPath: '/mcp'
       preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/perguntas-frequentes': {
+      id: '/perguntas-frequentes'
+      path: '/perguntas-frequentes'
+      fullPath: '/perguntas-frequentes'
+      preLoaderRoute: typeof PerguntasFrequentesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/recomendar': {
@@ -261,6 +281,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   GoogleChar123Char125Route: GoogleChar123Char125Route,
   McpRoute: McpRoute,
+  PerguntasFrequentesRoute: PerguntasFrequentesRoute,
   RecomendarRoute: RecomendarRoute,
   SimuladorRoute: SimuladorRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

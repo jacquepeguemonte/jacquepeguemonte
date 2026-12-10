@@ -18,7 +18,7 @@ import {
 import { CATEGORIES, categorizeProduct, countByCategory } from "@/lib/categories";
 
 const WHATSAPP = "5562981695886";
-const WHATSAPP_DISPLAY = "(62) 8169-5886";
+const WHATSAPP_DISPLAY = "(62) 98169-5886";
 const CITY = "Goianésia - GO";
 const LOGO_URL = `https://jacquepeguemonte.lovable.app${logoAsset.url}`;
 
@@ -52,7 +52,7 @@ export const Route = createFileRoute("/")({
           telephone: "+55-62-98169-5886",
           address: {
             "@type": "PostalAddress",
-            streetAddress: "Rua 25, nº 328 — Centro",
+            streetAddress: "Rua 35, nº 11 — São Cristóvão",
             addressLocality: "Goianésia",
             addressRegion: "GO",
             postalCode: "76380-000",
@@ -264,6 +264,14 @@ function Index() {
                 </a>
               </li>
             ))}
+            <li>
+              <Link
+                to="/perguntas-frequentes"
+                className="whitespace-nowrap rounded-full px-3 py-1.5 font-medium text-muted-foreground transition hover:bg-muted hover:text-primary"
+              >
+                Perguntas frequentes
+              </Link>
+            </li>
           </ul>
         </nav>
       </header>
@@ -288,8 +296,13 @@ function Index() {
               </p>
               <p className="mt-3 max-w-xl text-base text-muted-foreground">
                 Cenários infantis, adultos, chás e temáticos com cara de revista e
-                montagem simplificada. Busque no centro de Goianésia ou contrate
+                montagem simplificada. Retire em Goianésia ou contrate
                 nossa entrega segura.
+              </p>
+              <p className="mt-3 max-w-xl text-sm text-muted-foreground">
+                A Jacque Pegue &amp; Monte aluga kits de decoração para festas em Goianésia - GO.
+                Para alugar, escolha o tema no catálogo, chame no WhatsApp {WHATSAPP_DISPLAY} com a
+                data, pague o sinal via PIX para reservar e combine o horário de retirada ou entrega.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button asChild size="lg"><a href="#catalogo">Ver catálogo <ArrowUpRight /></a></Button>
@@ -667,9 +680,8 @@ function Index() {
             <div className="rounded-2xl border border-border bg-card p-6">
               <h3 className="text-sm font-semibold uppercase tracking-wide text-primary">Endereço</h3>
               <p className="mt-2 text-sm text-foreground">
-                Rua 25, nº 328 — Centro<br />
+                Rua 35, nº 11 — São Cristóvão<br />
                 Goianésia - GO, 76380-000<br />
-                <span className="text-muted-foreground">(Entre a R. 22 e a José Carrilho)</span>
               </p>
             </div>
             <div className="rounded-2xl border border-border bg-card p-6">
@@ -738,6 +750,11 @@ function Index() {
                 </Link>
               </li>
               <li>
+                <Link to="/perguntas-frequentes" className="text-muted-foreground hover:text-primary">
+                  Perguntas frequentes
+                </Link>
+              </li>
+              <li>
                 <a href="#comprovante" className="text-muted-foreground hover:text-primary">
                   Enviar comprovante
                 </a>
@@ -753,7 +770,7 @@ function Index() {
                   WhatsApp {WHATSAPP_DISPLAY}
                 </a>
               </li>
-              <li>Rua 25, nº 328 — Centro</li>
+              <li>Rua 35, nº 11 — São Cristóvão</li>
               <li>Goianésia - GO, 76380-000</li>
               <li>Retiradas agendadas</li>
             </ul>
