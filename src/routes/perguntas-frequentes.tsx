@@ -44,13 +44,13 @@ const FAQS: Faq[] = [
   {
     id: "disponibilidade",
     q: "Como sei se minha data está disponível?",
-    a: "Chame no WhatsApp (62) 98169-5886 informando a data e o tema; a data fica reservada quando o sinal é pago.",
+    a: "Chame no WhatsApp (62) 98169-5886 informando a data e o tema; a data fica reservada quando o sinal de 50% é pago.",
     msg: "Olá! Quero saber se minha data está disponível. Data: ___ Tema: ___",
     details: (
       <ol className="list-decimal space-y-1 pl-5">
         <li>Escolha o tema.</li>
         <li>Envie a data.</li>
-        <li>Pague o sinal.</li>
+        <li>Pague o sinal de 50% via PIX.</li>
         <li>Combine a retirada ou a entrega.</li>
       </ol>
     ),
@@ -96,7 +96,7 @@ const FAQS: Faq[] = [
   {
     id: "pagamento",
     q: "Quais as formas de pagamento?",
-    a: "A reserva é confirmada com sinal via PIX e o restante é pago na retirada.",
+    a: "A reserva é confirmada com sinal de 50% via PIX e o restante é pago na retirada.",
     msg: "Olá! Quero tirar uma dúvida sobre as formas de pagamento.",
   },
   {
