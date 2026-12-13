@@ -74,18 +74,28 @@ function safeParse<T>(raw: string | null, fallback: T): T {
   }
 }
 
+function readStorage(key: string): string | null {
+  try {
+    return typeof window === "undefined" ? null : window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
 export function loadOverrides(): Record<string, ProductOverride> {
   if (typeof window === "undefined") return {};
   const next = safeParse<Record<string, ProductOverride>>(
-    localStorage.getItem(OVERRIDES_KEY),
+    readStorage(OVERRIDES_KEY),
     {},
   );
   // migrate legacy price-only overrides
   const legacy = safeParse<Record<string, number>>(
-    localStorage.getItem(LEGACY_PRICE_KEY),
+    readStorage(LEGACY_PRICE_KEY),
     {},
   );
-  for (const [id, price] of Object.entries(legacy)) {
+  if (!next || typeof next !== "object" || Array.isArray(next)) return {};
+  for (const [id, price] of Object.entries(legacy && typeof legacy === "object" ? legacy : {})) {
+    if (typeof price !== "number") continue;
     if (!next[id]) next[id] = { price };
     else if (next[id].price == null) next[id].price = price;
   }
@@ -98,7 +108,9 @@ export function saveOverrides(o: Record<string, ProductOverride>) {
 
 export function loadCustom(): Product[] {
   if (typeof window === "undefined") return [];
-  return safeParse<ProductData[]>(localStorage.getItem(CUSTOM_KEY), []).map((p) => ({
+  const data = safeParse<ProductData[]>(readStorage(CUSTOM_KEY), []);
+  if (!Array.isArray(data)) return [];
+  return data.filter((p) => p && typeof p.id === "string" && typeof p.title === "string" && typeof p.image === "string").map((p) => ({
     ...p,
     items: p.items ?? DEFAULT_ITEMS,
     photos: normalizePhotos(p.image, p.photos),

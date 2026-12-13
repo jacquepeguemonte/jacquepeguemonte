@@ -1,7 +1,7 @@
 import { Quote, Star } from "lucide-react";
 import { InfiniteCarousel } from "@/components/infinite-carousel";
 
-// Real Google reviews supplied by the owner (5.0, 15 reviews).
+// Real Google reviews supplied by the owner; the Google total also includes reviews not reproduced here.
 const REVIEWS = [
   { name: "Gabriella Munique", text: "Quero agradecer Jacque pelo capricho e carinho em cada detalhe! Ela é uma excelente profissional, super caprichosa, e os artigos de decoração são um mais lindo que o outro... Recomendo de olhos fechados para todo mundo! O trabalho dela vale muito a pena e faz toda a diferença na decoração da festa 👏" },
   { name: "Geovana Barbosa", text: "Jaque super rápida, atenciosa, pediu o tema que eu queria pq ela ainda não tinha. Com ctz farei novas festas com ela e indicarei para amigos!" },
@@ -32,7 +32,7 @@ export function CustomerTestimonials() {
           <h2 id="depoimentos-titulo" className="mt-2 text-3xl font-bold text-foreground">Avaliações de Clientes</h2>
           <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
             <span className="flex gap-0.5 text-gold">{Array.from({ length: 5 }, (_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}</span>
-            <strong className="text-foreground">5.0</strong> · 16 avaliações no Google
+            <strong className="text-foreground">5.0</strong> · 22 avaliações no Google
           </p>
         </div>
         <a href={GOOGLE_URL} target="_blank" rel="noopener noreferrer" className="rounded-full border border-primary px-5 py-2 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground">Ver no Google</a>

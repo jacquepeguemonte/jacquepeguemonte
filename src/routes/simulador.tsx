@@ -8,13 +8,16 @@ import {
   type Tema,
 } from "@/lib/firebase-catalog";
 import {
+  getBaseProducts,
   loadCustom,
   loadOverrides,
   mergeCatalog,
   type Product,
 } from "@/lib/catalog";
 
-const WHATSAPP = "5562981695886";
+import { BUSINESS } from "@/lib/business";
+
+const WHATSAPP = BUSINESS.whatsapp;
 
 type CanvasItem = {
   uid: string;
@@ -66,13 +69,13 @@ function Simulador() {
     null,
   );
   const [selectedUid, setSelectedUid] = useState<string | null>(null);
-  const [kits, setKits] = useState<Product[]>([]);
+  const [kits, setKits] = useState<Product[]>(getBaseProducts);
   const canvasRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => subscribeTemas(setTemas), []);
   useEffect(() => subscribePecas(setPecas), []);
   useEffect(() => {
-    setKits(mergeCatalog(loadOverrides(), loadCustom()));
+    try { setKits(mergeCatalog(loadOverrides(), loadCustom())); } catch { setKits(getBaseProducts()); }
   }, []);
 
   const tema = temas.find((t) => t.id === temaId) ?? null;

@@ -16,3 +16,6 @@
 - Admin access uses a server-verified password secret and an encrypted eight-hour HttpOnly session; check that session before image processing or privileged simulator operations so browser flags cannot authorize changes.
 - Public AI recommendations are same-origin only and rate-limited per visitor and per day via the ai_rate_limits table, to protect paid AI credits.
 - Simulator uploads accept only images verified by file signature, and the image route serves only image types with nosniff, so uploads cannot deliver active content.
+
+- Keep official contact and business data in the shared business module to prevent divergent public information.
+- Render the bundled real catalog during SSR and treat browser-stored edits as optional enhancements with a safe fallback, so delayed hydration or invalid storage never strands the catalog at zero.

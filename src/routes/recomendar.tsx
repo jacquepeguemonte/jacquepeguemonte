@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 
-const WHATSAPP = "5562981695886";
+import { BUSINESS } from "@/lib/business";
+
+const WHATSAPP = BUSINESS.whatsapp;
 
 export const Route = createFileRoute("/recomendar")({
   head: () => ({

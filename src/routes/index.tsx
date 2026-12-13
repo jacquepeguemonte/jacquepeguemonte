@@ -9,6 +9,7 @@ import { CustomerTestimonials } from "@/components/customer-testimonials";
 import logoAsset from "@/assets/logo_jpm.jpeg.asset.json";
 import heroVideoAsset from "@/assets/hero-video.mp4.asset.json";
 import {
+  getBaseProducts,
   getProductPhotos,
   loadCustom,
   loadOverrides,
@@ -17,25 +18,27 @@ import {
 } from "@/lib/catalog";
 import { CATEGORIES, categorizeProduct, countByCategory } from "@/lib/categories";
 
-const WHATSAPP = "5562981695886";
-const WHATSAPP_DISPLAY = "(62) 98169-5886";
+import { BUSINESS, PRICE_NOTICE, THEME_REQUEST, RESERVATION_NOTICE } from "@/lib/business";
+
+const WHATSAPP = BUSINESS.whatsapp;
+const WHATSAPP_DISPLAY = BUSINESS.phone;
 const CITY = "Goianésia - GO";
 const LOGO_URL = `https://jacquepeguemonte.lovable.app${logoAsset.url}`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Kits Pegue e Monte em Goianésia | Jacque Pegue & Monte" },
-      { name: "description", content: "Confira kits de decoração para festas infantis, adultas, chás e eventos em Goianésia - GO. Consulte disponibilidade e peça seu orçamento pelo WhatsApp." },
-      { property: "og:title", content: "Kits Pegue e Monte em Goianésia | Jacque Pegue & Monte" },
-      { property: "og:description", content: "Confira kits de decoração para festas infantis, adultas, chás e eventos em Goianésia - GO. Consulte disponibilidade e peça seu orçamento pelo WhatsApp." },
+      { title: BUSINESS.title },
+      { name: "description", content: BUSINESS.description },
+      { property: "og:title", content: BUSINESS.title },
+      { property: "og:description", content: BUSINESS.description },
       { property: "og:url", content: "https://jacquepeguemonte.lovable.app/" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: LOGO_URL },
       { name: "twitter:image", content: LOGO_URL },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "Kits Pegue e Monte em Goianésia | Jacque Pegue & Monte" },
-      { name: "twitter:description", content: "Confira kits de decoração para festas infantis, adultas, chás e eventos em Goianésia - GO. Consulte disponibilidade e peça seu orçamento pelo WhatsApp." },
+      { name: "twitter:title", content: BUSINESS.title },
+      { name: "twitter:description", content: BUSINESS.description },
     ],
     links: [{ rel: "canonical", href: "https://jacquepeguemonte.lovable.app/" }],
     scripts: [
@@ -49,16 +52,18 @@ export const Route = createFileRoute("/")({
           image: LOGO_URL,
           logo: LOGO_URL,
           url: "https://jacquepeguemonte.lovable.app/",
-          telephone: "+55-62-98169-5886",
+          telephone: BUSINESS.telephone,
+          openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: BUSINESS.days, opens: BUSINESS.opens, closes: BUSINESS.closes }],
+          priceRange: "Kits a partir de R$ 125,00",
+          areaServed: "Goianésia – GO",
           address: {
             "@type": "PostalAddress",
-            streetAddress: "Rua 35, nº 11 — São Cristóvão",
+            streetAddress: "Rua 35, nº 111, São Cristóvão, entre a Rua 40 e a Avenida Contorno",
             addressLocality: "Goianésia",
             addressRegion: "GO",
-            postalCode: "76380-000",
             addressCountry: "BR",
           },
-          sameAs: ["https://www.instagram.com/jacquepeguemonte", "https://br.pinterest.com/jacquepeguemonte"],
+          sameAs: [BUSINESS.instagram, "https://br.pinterest.com/jacquepeguemonte"],
         }),
       },
     ],
@@ -79,7 +84,7 @@ const NAV = [
 const HOW_IT_WORKS = [
   { step: "1", title: "Escolha o tema", text: "Navegue pelas categorias e selecione os kits que combinam com a sua festa." },
   { step: "2", title: "Simule o orçamento", text: "Monte a lista de kits e envie para a Jacque consultar os valores no WhatsApp." },
-  { step: "3", title: "Reserve a data", text: "Confirmamos a disponibilidade e reservamos o kit para o seu evento." },
+  { step: "3", title: "Reserve a data", text: RESERVATION_NOTICE },
   { step: "4", title: "Retire ou receba", text: "Retiradas agendadas ou contrate a Entrega Segura." },
 ];
 
@@ -88,8 +93,10 @@ function Index() {
   const [category, setCategory] = useState<string>("todos");
   const [sort, setSort] = useState<"recentes" | "az">("recentes");
   const [selected, setSelected] = useState<Record<string, number>>({});
-  const [catalog, setCatalog] = useState<Product[]>([]);
-  const [catalogReady, setCatalogReady] = useState(false);
+  const [catalog, setCatalog] = useState<Product[]>(getBaseProducts);
+  const [catalogReady, setCatalogReady] = useState(true);
+  const [catalogError, setCatalogError] = useState(false);
+  const [receiptStatus, setReceiptStatus] = useState("");
   const [details, setDetails] = useState<Product | null>(null);
   const [detailPhoto, setDetailPhoto] = useState("");
   const [availability, setAvailability] = useState<Product | null>(null);
@@ -104,8 +111,15 @@ function Index() {
 
   useEffect(() => {
     const reload = () => {
-      setCatalog(mergeCatalog(loadOverrides(), loadCustom()));
-      setCatalogReady(true);
+      try {
+        setCatalog(mergeCatalog(loadOverrides(), loadCustom()));
+        setCatalogError(false);
+      } catch {
+        setCatalog(getBaseProducts());
+        setCatalogError(true);
+      } finally {
+        setCatalogReady(true);
+      }
     };
     reload();
     const onStorage = (e: StorageEvent) => {
@@ -170,8 +184,7 @@ function Index() {
       "",
       ...lines,
       "",
-      "Valores: Consulte a Jacque!",
-      "Balões não incluso",
+      PRICE_NOTICE,
     ].join("\n");
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
   };
@@ -216,12 +229,13 @@ function Index() {
       `Olá! Envio comprovante de ${receiptKind}.`,
       "",
       `Nome: ${receiptName}`,
-      `Valor: ${valueFmt}`,
-      `Data: ${prettyDate}`,
+      receiptValue.trim() ? `Valor: ${valueFmt}` : "",
+      prettyDate ? `Data: ${prettyDate}` : "",
       "",
       "Vou anexar a imagem do comprovante em seguida.",
     ].join("\n");
-    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+    const conversation = window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+    setReceiptStatus(conversation ? "Conversa aberta com os dados preenchidos. Anexe o comprovante e envie no WhatsApp para concluir; o recebimento será confirmado pela Jacque." : "O navegador bloqueou a abertura. Permita abrir o WhatsApp e tente novamente. O comprovante ainda não foi enviado.");
   };
 
   return (
@@ -304,6 +318,7 @@ function Index() {
                 Para alugar, escolha o tema no catálogo, chame no WhatsApp {WHATSAPP_DISPLAY} com a
                 data, pague o sinal via PIX para reservar e combine o horário de retirada ou entrega.
               </p>
+              <p className="mt-3 text-lg font-bold text-primary">Kits a partir de R$ 125,00</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button asChild size="lg"><a href="#catalogo">Ver catálogo <ArrowUpRight /></a></Button>
                 <Button asChild variant="outline" size="lg"><a href="#simulador">Simular orçamento</a></Button>
@@ -332,7 +347,7 @@ function Index() {
               </div>
               <dl className="mt-8 grid max-w-md grid-cols-3 gap-3 text-center">
                 {[
-                  { k: "Temas", v: `${catalog.length}+` },
+                  { k: "Temas", v: "Mais de 100 temas" },
                   { k: "Cidade", v: "Goianésia" },
                   { k: "Retiradas", v: "Agendadas" },
                 ].map((s) => (
@@ -416,6 +431,9 @@ function Index() {
               </button>
             </div>
 
+            <p className="mb-3 text-sm text-muted-foreground">{PRICE_NOTICE}</p>
+            <Button asChild variant="link" className="mb-5 h-auto justify-start whitespace-normal p-0 text-left"><a href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Olá! Não encontrei meu tema. Vou enviar uma referência para encomendar sem custo adicional.")}`} target="_blank" rel="noreferrer">{THEME_REQUEST}</a></Button>
+            {catalogError && <div role="alert" className="mb-4 text-sm text-muted-foreground">Não foi possível recuperar as alterações salvas neste aparelho. Mostramos os temas do catálogo oficial. <a className="text-primary underline" href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noreferrer">Fale com a Jacque no WhatsApp</a></div>}
             <div className="mb-8 grid gap-4 rounded-2xl border border-border bg-card p-4 sm:grid-cols-2 lg:grid-cols-4">
               <div>
                 <label htmlFor="f-busca" className="block text-xs font-semibold text-foreground">
@@ -542,10 +560,8 @@ function Index() {
               )}
               <div className="mt-4 flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="text-lg font-bold text-foreground">
-                  Valores: <span className="text-primary">Consulte a Jacque!</span>
-                  <span className="block text-xs font-normal text-muted-foreground">
-                    Balões não incluso
-                  </span>
+                  <span className="text-primary">Kits a partir de R$ 125,00</span>
+                  <span className="block text-xs font-normal text-muted-foreground">Balões não inclusos. Consulte disponibilidade e o valor do seu tema pelo WhatsApp.</span>
                 </div>
                 <button
                   type="button"
@@ -631,11 +647,10 @@ function Index() {
               </div>
               <div>
                 <label htmlFor="rec-value" className="block text-xs font-medium text-foreground">
-                  Valor (R$)
+                  Valor (R$, opcional)
                 </label>
                 <input
                   id="rec-value"
-                  required
                   inputMode="decimal"
                   value={receiptValue}
                   onChange={(e) => setReceiptValue(e.target.value)}
@@ -645,11 +660,10 @@ function Index() {
               </div>
               <div>
                 <label htmlFor="rec-date" className="block text-xs font-medium text-foreground">
-                  Data
+                  Data (opcional)
                 </label>
                 <input
                   id="rec-date"
-                  required
                   type="date"
                   value={receiptDate}
                   onChange={(e) => setReceiptDate(e.target.value)}
@@ -663,6 +677,7 @@ function Index() {
               <strong>Anexe a imagem/PDF do comprovante</strong> na conversa antes de enviar.
             </p>
 
+            {receiptStatus && <p role="status" className="text-sm text-primary">{receiptStatus}</p>}
             <div className="flex justify-end">
               <button
                 type="submit"
@@ -680,8 +695,7 @@ function Index() {
             <div className="rounded-2xl border border-border bg-card p-6">
               <h3 className="text-sm font-semibold uppercase tracking-wide text-primary">Endereço</h3>
               <p className="mt-2 text-sm text-foreground">
-                Rua 35, nº 11 — São Cristóvão<br />
-                Goianésia - GO, 76380-000<br />
+                {BUSINESS.address}
               </p>
             </div>
             <div className="rounded-2xl border border-border bg-card p-6">
@@ -702,7 +716,8 @@ function Index() {
                 Funcionamento
               </h3>
               <p className="mt-2 text-sm text-foreground">
-                <strong>Retiradas agendadas.</strong>
+                <strong>Retiradas agendadas.</strong><br />
+                {BUSINESS.hours}
               </p>
 
               <p className="mt-2 text-xs text-muted-foreground">
@@ -770,9 +785,10 @@ function Index() {
                   WhatsApp {WHATSAPP_DISPLAY}
                 </a>
               </li>
-              <li>Rua 35, nº 11 — São Cristóvão</li>
-              <li>Goianésia - GO, 76380-000</li>
+              <li>{BUSINESS.address}</li>
               <li>Retiradas agendadas</li>
+              <li>{BUSINESS.hours}</li>
+              <li>Atendemos exclusivamente Goianésia – GO</li>
             </ul>
           </div>
 
@@ -781,12 +797,12 @@ function Index() {
             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
               <li>
                 <a
-                  href="https://www.instagram.com/jacquepeguemonte"
+                  href={BUSINESS.instagram}
                   target="_blank"
                   rel="noreferrer"
                   className="hover:text-primary"
                 >
-                  Instagram
+                  Instagram @Jacque_pegue_monte
                 </a>
               </li>
               <li>
@@ -857,7 +873,7 @@ function Index() {
               <span className="text-xs font-medium text-muted-foreground">valor do kit </span>
               Consulte a Jacque!
             </p>
-            <p className="text-xs text-muted-foreground">📍 {CITY} · Balões não incluso</p>
+            <p className="text-xs text-muted-foreground">📍 {CITY} · Balões não inclusos</p>
             {details.items.length > 0 && (
               <>
                 <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">

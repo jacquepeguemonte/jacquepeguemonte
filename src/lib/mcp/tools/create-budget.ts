@@ -33,7 +33,7 @@ export default defineTool({
       structuredContent: {
         itens,
         mensagemWhatsApp,
-        whatsapp: "5562981695886",
+        whatsapp: "556281695886",
         aviso: "Orçamento sem reserva. Valores sob consulta com a Jacque. Balões não inclusos.",
       },
     };

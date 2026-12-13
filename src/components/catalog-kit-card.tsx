@@ -1,6 +1,7 @@
 import { MapPin, Minus, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getProductPhotos, type Product } from "@/lib/catalog";
+import { CATEGORIES, categorizeProduct } from "@/lib/categories";
 
 export function CatalogKitCard({ product, quantity, onQuantity, onDetails, onAvailability }: {
   product: Product; quantity: number; onQuantity: (delta: number) => void;
@@ -15,9 +16,10 @@ export function CatalogKitCard({ product, quantity, onQuantity, onDetails, onAva
     </div>
     <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
       <h3 className="line-clamp-2 min-h-10 text-sm font-semibold text-foreground">{product.title}</h3>
+      <p className="text-[11px] text-muted-foreground">{CATEGORIES.filter((category) => categorizeProduct(product).includes(category.id)).map((category) => category.label).join(" · ")}</p>
       <p className="text-xs text-muted-foreground">Valor do kit <strong className="block text-lg text-primary">Consulte a Jacque!</strong></p>
       <p className="flex items-center gap-1 text-xs text-muted-foreground"><MapPin className="h-3 w-3 shrink-0" />Goianésia - GO</p>
-      <p className="text-[11px] text-muted-foreground">Balões não incluso</p>
+      <p className="text-[11px] text-muted-foreground">Balões não inclusos</p>
       <div className="mt-auto grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 pt-2">
         <div className="flex shrink-0 items-center rounded-md border border-border">
           <Button variant="ghost" size="icon" className="h-8 w-7" disabled={!quantity} aria-label={`Remover ${product.title}`} onClick={() => onQuantity(-1)}><Minus /></Button>
