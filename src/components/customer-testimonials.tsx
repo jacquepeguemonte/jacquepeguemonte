@@ -3,6 +3,7 @@ import { InfiniteCarousel } from "@/components/infinite-carousel";
 
 // Real Google reviews supplied by the owner; the Google total also includes reviews not reproduced here.
 const REVIEWS = [
+  { name: "Alanna Karine", text: "Um serviço de excelência, muito comprometimento, delicada e detalhista, fechei a decoração e simplesmente confiei, me entregou uma montagem além do que pedi, não deixou a desejar em nada, e sempre que eu tive alguma dúvida ela prontamente me ajudou . Indico sem medo !!!" },
   { name: "Gabriella Munique", text: "Quero agradecer Jacque pelo capricho e carinho em cada detalhe! Ela é uma excelente profissional, super caprichosa, e os artigos de decoração são um mais lindo que o outro... Recomendo de olhos fechados para todo mundo! O trabalho dela vale muito a pena e faz toda a diferença na decoração da festa 👏" },
   { name: "Geovana Barbosa", text: "Jaque super rápida, atenciosa, pediu o tema que eu queria pq ela ainda não tinha. Com ctz farei novas festas com ela e indicarei para amigos!" },
   { name: "Kátia Fleury", text: "Minha experiência foi excelente. Ela entrega no prazo combinado. Tem um preço maravilhoso. Indico muito. Caprichosa!" },
