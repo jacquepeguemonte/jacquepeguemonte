@@ -328,8 +328,8 @@ function Index() {
                   <Link to="/recomendar">
                     <Sparkles className="shrink-0 text-primary" />
                     <span className="min-w-0 flex-1">
-                      <span className="mb-1 block w-fit rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold uppercase text-primary">Inteligência artificial</span>
-                      <span className="block text-sm font-semibold text-foreground">Recomendar tema com IA</span>
+                      <span className="mb-1 block w-fit rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold uppercase text-primary">Sugestões do catálogo</span>
+                      <span className="block text-sm font-semibold text-foreground">Encontrar meu tema</span>
                     </span>
                     <ArrowUpRight className="text-primary" />
                   </Link>

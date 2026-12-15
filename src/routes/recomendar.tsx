@@ -8,9 +8,9 @@ const WHATSAPP = BUSINESS.whatsapp;
 export const Route = createFileRoute("/recomendar")({
   head: () => ({
     meta: [
-      { title: "Recomendação de temas com IA | Jacque Pegue & Monte" },
+      { title: "Recomendação de temas | Jacque Pegue & Monte" },
       { name: "description", content: "Informe o tipo de festa, orçamento e data e receba sugestões de temas Pegue e Monte em Goianésia - GO." },
-      { property: "og:title", content: "Recomendação de temas com IA | Jacque Pegue & Monte" },
+      { property: "og:title", content: "Recomendação de temas | Jacque Pegue & Monte" },
       { property: "og:description", content: "Sugestões personalizadas de kits Pegue e Monte para sua festa." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://jacquepeguemonte.lovable.app/recomendar" },
@@ -59,7 +59,7 @@ function Recomendar() {
       <div className="mx-auto max-w-4xl">
         <Link to="/" className="text-sm text-muted-foreground hover:text-primary">← Voltar ao catálogo</Link>
         <h1 className="mt-4 text-3xl font-bold text-foreground">✨ Encontre o tema ideal</h1>
-        <p className="mt-2 text-muted-foreground">Conte sobre sua festa e nossa assistente sugere temas e kits do catálogo.</p>
+        <p className="mt-2 text-muted-foreground">Conte sobre sua festa e receba sugestões de temas e kits do catálogo.</p>
 
         <form onSubmit={enviar} className="mt-6 grid gap-4 rounded-2xl border border-border bg-card p-6 shadow-sm sm:grid-cols-2">
           <label className="grid gap-1 text-sm font-medium sm:col-span-2">Tipo de festa
