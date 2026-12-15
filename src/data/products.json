@@ -918,5 +918,54 @@
     "description": "Kit de festa Pegue e Monte tema Cowboy Baby Nude. Inclui itens decorativos para sua festa em Goianésia - GO.",
     "image": "/__l5e/assets-v1/e30a96f5-6c23-42fe-9bf5-fba72cf90db0/tema-cowboy-baby.png",
     "price": 170
+  },
+  {
+    "id": "JPM_86",
+    "title": "Natal com Arco Dourado",
+    "description": "Decoração natalina em vermelho, verde e dourado com arco decorativo. Kit Pegue e Monte em Goianésia - GO. Consulte a Jacque para valor e disponibilidade. Balões não inclusos.",
+    "image": "/__l5e/assets-v1/97bd82da-8d97-4ea0-baa3-98c6087cc3bc/natal-arco-dourado.png",
+    "price": 170
+  },
+  {
+    "id": "JPM_87",
+    "title": "Formatura Marsala e Rosé",
+    "description": "Decoração de formatura com painéis marsala e rosé, flores e suportes dourados. Kit Pegue e Monte em Goianésia - GO. Consulte a Jacque para valor e disponibilidade. Balões não inclusos.",
+    "image": "/__l5e/assets-v1/263fff85-fa25-4b3a-85b4-fac8bbd2e841/formatura-marsala-rose.webp",
+    "price": 170
+  },
+  {
+    "id": "JPM_88",
+    "title": "Hello Kitty Rosa e Vermelho",
+    "description": "Decoração infantil Hello Kitty em rosa e vermelho, com detalhes xadrez e cilindros brancos. Kit Pegue e Monte em Goianésia - GO. Consulte a Jacque para valor e disponibilidade. Balões não inclusos.",
+    "image": "/__l5e/assets-v1/8b97ad1a-af05-4ef4-a6ba-21a55b6ab69b/hello-kitty-rosa-vermelho.webp",
+    "price": 170
+  },
+  {
+    "id": "JPM_89",
+    "title": "Painéis Lilás e Prata",
+    "description": "Decoração com painéis lilás e prata, flores e arranjo em branco e lilás. Kit Pegue e Monte em Goianésia - GO. Consulte a Jacque para valor e disponibilidade. Balões não inclusos.",
+    "image": "/__l5e/assets-v1/8494b802-c769-42a8-ad9f-03dc4ee73909/paineis-lilas-prata.webp",
+    "price": 170
+  },
+  {
+    "id": "JPM_90",
+    "title": "Confraternização Verde e Branco",
+    "description": "Decoração de confraternização com painéis em verde e branco. Kit Pegue e Monte em Goianésia - GO. Consulte a Jacque para valor e disponibilidade. Balões não inclusos.",
+    "image": "/__l5e/assets-v1/a7bc43a9-67e2-4fbd-b13f-7fdf6a90c8cd/confraternizacao-verde-branco.jpg",
+    "price": 170
+  },
+  {
+    "id": "JPM_91",
+    "title": "Chá de Bebê Ursinha Rosa",
+    "description": "Decoração de chá de bebê Oh Baby em rosa e branco, com ursinha e cubos BABY. Kit Pegue e Monte em Goianésia - GO. Consulte a Jacque para valor e disponibilidade. Balões não inclusos.",
+    "image": "/__l5e/assets-v1/95257ee9-367f-4c4b-a75f-9e384c3f823f/cha-bebe-ursinha-rosa.jpg",
+    "price": 170
+  },
+  {
+    "id": "JPM_92",
+    "title": "Aniversário Rosa e Laranja",
+    "description": "Decoração de aniversário adulto em rosa e laranja, com arco dourado e suportes para doces. Kit Pegue e Monte em Goianésia - GO. Consulte a Jacque para valor e disponibilidade. Balões não inclusos.",
+    "image": "/__l5e/assets-v1/17bcd563-ba35-4943-b621-c744f765b30f/aniversario-rosa-laranja.jpg",
+    "price": 170
   }
 ]
